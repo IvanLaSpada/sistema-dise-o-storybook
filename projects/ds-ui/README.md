@@ -4,14 +4,14 @@ Esta carpeta contiene los componentes que consume el código de las aplicaciones
 
 ## Estado
 
-Es una primera versión de trabajo. El nombre de paquete `@dgsiaf/ui`, la versión y el contrato público son provisionales hasta que desarrollo confirme el nombre, el registro privado y la compatibilidad esperada con Conta NG. No publicar ni integrar todavía.
+Es una primera versión de trabajo. Conta NG informó Angular 20.3.21 y que el paquete interno se publica en GitLab; la librería declara compatibilidad con `^20.3.21`. El nombre `@dgsiaf/ui`, la versión y algunos puntos del contrato siguen como propuesta hasta que desarrollo revise los nombres y comportamientos antes de la primera publicación.
 
 ## Componentes expuestos
 
 - `DsButtonComponent` (`<ds-button>`): variantes, tamaños, estados, etiqueta, ícono y evento `clicked`.
 - `DsInputComponent` (`<ds-input>`): variantes, tamaños, estados, contenido, ayuda, contador y evento `valueChange`.
 
-Los componentes son standalone. Las aplicaciones Angular los importan desde `@dgsiaf/ui`; no necesitan Bootstrap. Los estilos se compilan junto con cada componente. Para activar los tokens de color, tipografía y otras propiedades, la aplicación también debe cargar `@dgsiaf/ui/styles/tokens.css`.
+Los componentes son standalone. Las aplicaciones Angular los importan desde `@dgsiaf/ui`; no necesitan Bootstrap. Los estilos se compilan junto con cada componente. Para activar los tokens de color, tipografía y otras propiedades, la aplicación también debe cargar `@dgsiaf/ui/styles/tokens.css`. En el repositorio, la propuesta del contrato está en `docs/contrato-componentes.md` y los pasos de publicación en `docs/publicar-paquete-gitlab.md`.
 
 ## Construir
 
@@ -21,4 +21,4 @@ Desde la raíz del repositorio:
 npm run build-library
 ```
 
-El paquete compilado queda en `dist/ds-ui`. Antes de distribuirlo habrá que acordar el número de versión, el registro (por ejemplo, Nexus) y los pasos de publicación con desarrollo.
+El paquete compilado queda en `dist/ds-ui`. La publicación prevista es en el Package Registry de GitLab; antes de activarla hay que confirmar el nombre y la versión, y contar con un runner activo.

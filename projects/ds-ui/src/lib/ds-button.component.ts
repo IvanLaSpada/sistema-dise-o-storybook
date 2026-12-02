@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'link' | 'danger';
 export type ButtonSize = 'S' | 'M' | 'L' | 'XL';
 export type ButtonState = 'default' | 'hover' | 'disabled';
+export type ButtonType = 'button' | 'submit' | 'reset';
 
 const STYLE_BY_VARIANT: Record<ButtonVariant, string> = {
   primary: 'Primario',
@@ -29,7 +30,7 @@ const STATE_BY_NAME: Record<ButtonState, string> = {
   template: `
     <button
       class="ds-button"
-      type="button"
+      [type]="type"
       [attr.data-style]="styleName"
       [attr.data-size]="size"
       [attr.data-state]="stateName"
@@ -51,6 +52,8 @@ export class DsButtonComponent {
   @Input() variant: ButtonVariant = 'primary';
   /** Tamaño visual del botón. */
   @Input() size: ButtonSize = 'M';
+  /** Tipo nativo del botón para usarlo también dentro de formularios. */
+  @Input() type: ButtonType = 'button';
   /** Estado visual de inspección. Usá `disabled` para deshabilitar la acción real. */
   @Input() state: ButtonState = 'default';
   /** Texto visible y nombre accesible del botón de solo ícono. */
