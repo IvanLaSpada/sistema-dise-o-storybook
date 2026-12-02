@@ -1,8 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { colorValue, cssName, displayValue, resolveToken, tokens } from '../../../token-utils';
-import { DsButtonComponent } from './ds-button.component';
-import { DsInputComponent } from './ds-input.component';
+import { DsButtonComponent, DsInputComponent } from '@dgsiaf/ui';
 
 type DesignToken = (typeof tokens)[number];
 

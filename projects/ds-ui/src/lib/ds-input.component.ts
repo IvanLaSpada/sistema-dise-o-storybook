@@ -47,7 +47,7 @@ let nextInputId = 0;
       </div>
     </div>
   `,
-  styleUrls: ['../../../ds-input.css'],
+  styleUrls: ['./ds-input.css'],
 })
 export class DsInputComponent {
   /** Identificador asociado a la etiqueta visible. */

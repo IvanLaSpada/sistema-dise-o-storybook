@@ -44,7 +44,7 @@ const STATE_BY_NAME: Record<ButtonState, string> = {
     </button>
   `,
   imports: [CommonModule],
-  styleUrls: ['../../../ds-button.css'],
+  styleUrls: ['./ds-button.css'],
 })
 export class DsButtonComponent {
   /** Jerarquía de la acción, según las variantes definidas en Figma. */

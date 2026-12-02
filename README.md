@@ -17,15 +17,16 @@ npm run build-storybook
 
 La salida se guarda en `storybook-static/`. `npm run build` también verifica la app mínima de Angular.
 
-## Componentes Angular
+## Componentes Angular y librería
 
-- `src/app/components/ds-button.component.ts`: componente `<ds-button>` con propiedades `variant`, `size`, `state`, `label`, `showIcon`, `iconOnly` y `disabled`; emite el evento `clicked`.
-- `src/app/components/ds-input.component.ts`: componente `<ds-input>` con variantes, estados, tamaños, textos accesibles, contador y evento `valueChange`.
-- `src/app/components/*stories.ts`: historias Angular y controles de Storybook. La pestaña de código muestra ejemplos de uso Angular.
-- `ds-button.css` y `ds-input.css`: estilos propios basados en Figma; no dependen de Bootstrap.
+- `projects/ds-ui/src/lib/ds-button.component.ts`: `<ds-button>` con propiedades `variant`, `size`, `state`, `label`, `showIcon`, `iconOnly` y `disabled`; emite el evento `clicked`.
+- `projects/ds-ui/src/lib/ds-input.component.ts`: `<ds-input>` con variantes, estados, tamaños, textos accesibles, contador y evento `valueChange`.
+- `projects/ds-ui/src/public-api.ts`: componentes y tipos que forman la API pública de la librería.
+- `src/app/components/*stories.ts`: historias de Storybook, que importan los componentes desde la API de la librería.
+- `projects/ds-ui/src/lib/*.css`: estilos propios basados en Figma; no dependen de Bootstrap.
 - `.storybook/main.ts` y `angular.json`: configuración de Storybook para Angular y builders de Angular CLI.
 
-Los componentes son implementaciones de demostración en Angular y documentan el contrato propuesto para el sistema. Todavía no forman un paquete npm/ng-packagr listo para instalar desde Conta NG; para esa distribución falta acordar el contrato final con desarrollo y empaquetar/publicar la librería.
+La librería Angular se construye en `dist/ds-ui` con `npm run build-library`. Storybook y la librería usan los mismos componentes. El nombre de paquete `@dgsiaf/ui` y la versión `0.0.1` son provisionales; todavía falta que desarrollo confirme el contrato de integración y el registro privado. No está publicada ni conectada a Conta NG.
 
 ## Botones e Input
 

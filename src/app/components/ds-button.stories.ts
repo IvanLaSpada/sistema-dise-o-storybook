@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { fn } from 'storybook/test';
 import { ButtonGalleryComponent } from './component-galleries.component';
-import { DsButtonComponent } from './ds-button.component';
+import { DsButtonComponent } from '@dgsiaf/ui';
 
 const meta: Meta<DsButtonComponent> = {
   title: 'Componentes/Botones',
