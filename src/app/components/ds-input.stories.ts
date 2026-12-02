@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { InputGalleryComponent } from './component-galleries.component';
-import { DsInputComponent } from './ds-input.component';
+import { DsInputComponent } from '@dgsiaf/ui';
 
 const meta: Meta<DsInputComponent> = {
   title: 'Componentes/Input',

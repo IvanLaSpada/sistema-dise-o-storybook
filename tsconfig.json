@@ -5,6 +5,11 @@
     "outDir": "./dist/out-tsc",
     "strict": true,
     "skipLibCheck": true,
+    "paths": {
+      "@dgsiaf/ui": [
+        "./projects/ds-ui/src/public-api.ts"
+      ]
+    },
     "allowJs": true,
     "checkJs": false,
     "noImplicitOverride": true,
@@ -27,5 +32,16 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "include": ["src/**/*.ts", ".storybook/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    ".storybook/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "./projects/ds-ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ds-ui/tsconfig.spec.json"
+    }
+  ]
 }

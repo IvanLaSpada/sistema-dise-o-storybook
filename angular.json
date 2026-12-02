@@ -46,6 +46,36 @@
           }
         }
       }
+    },
+    "ds-ui": {
+      "projectType": "library",
+      "root": "projects/ds-ui",
+      "sourceRoot": "projects/ds-ui/src",
+      "prefix": "ds",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ds-ui/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ds-ui/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/ds-ui/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
     }
   }
 }

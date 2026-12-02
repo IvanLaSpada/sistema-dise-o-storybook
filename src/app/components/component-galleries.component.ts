@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ButtonSize, ButtonState, ButtonVariant, DsButtonComponent } from './ds-button.component';
-import { DsInputComponent, InputContent, InputSize, InputState, InputVariant } from './ds-input.component';
+import { ButtonSize, ButtonState, ButtonVariant, DsButtonComponent, DsInputComponent, InputContent, InputSize, InputState, InputVariant } from '@dgsiaf/ui';
 
 @Component({
   selector: 'ds-button-gallery',

@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "build": "ng build",
-    "storybook": "npm run build-tokens && ng run sistema-diseno:storybook",
-    "build-storybook": "npm run build-tokens && ng run sistema-diseno:build-storybook",
+    "build-library": "npm run build-tokens && node scripts/sync-library-assets.cjs && ng build ds-ui",
+    "storybook": "npm run build-library && ng run sistema-diseno:storybook",
+    "build-storybook": "npm run build-library && ng run sistema-diseno:build-storybook",
     "build-tokens": "node scripts/build-tokens.cjs"
   },
   "dependencies": {
@@ -16,17 +17,20 @@
     "@angular/platform-browser": "20.3.35",
     "@angular/platform-browser-dynamic": "20.3.35",
     "rxjs": "^7.8.2",
+    "tslib": "^2.3.0",
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
     "@angular-devkit/architect": "0.2003.42",
     "@angular-devkit/build-angular": "20.3.42",
     "@angular-devkit/core": "20.3.42",
+    "@angular/build": "^20.3.42",
     "@angular/cli": "20.3.42",
     "@angular/compiler-cli": "20.3.35",
     "@compodoc/compodoc": "^2.0.0",
     "@storybook/addon-docs": "10.6.5",
     "@storybook/angular": "10.6.5",
+    "ng-packagr": "^20.3.0",
     "storybook": "10.6.5",
     "typescript": "~5.9.3"
   }
