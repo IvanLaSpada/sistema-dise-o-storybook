@@ -80,13 +80,13 @@
 .ds-checkbox[data-state='Hover'][data-type='Indeterminate'] .ds-checkbox__container,
 .ds-checkbox:not([data-state='Disabled'])[data-type='Selected']:hover .ds-checkbox__container,
 .ds-checkbox:not([data-state='Disabled'])[data-type='Indeterminate']:hover .ds-checkbox__container {
-  --checkbox-fill: var(--ds-token-color-button-icon-primary-hover);
+  --checkbox-fill: var(--ds-token-color-checkbox-icon-hover);
 }
 
-/* Deshabilitado. El borde sin selección usa color/border/disabled, la variable que referencia Figma. */
+/* Deshabilitado. */
 .ds-checkbox[data-state='Disabled'] { cursor: not-allowed; color: var(--ds-token-color-text-disabled-default); }
 .ds-checkbox[data-state='Disabled'][data-type='Unselected'] .ds-checkbox__container {
-  --checkbox-border: var(--ds-token-color-border-disabled);
+  --checkbox-border: var(--ds-token-color-checkbox-border-disabled);
 }
 .ds-checkbox[data-state='Disabled'][data-type='Selected'] .ds-checkbox__container,
 .ds-checkbox[data-state='Disabled'][data-type='Indeterminate'] .ds-checkbox__container {
