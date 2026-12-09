@@ -1,15 +1,19 @@
 import { Meta, Title, Subtitle, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
 import * as Checkbox from './src/app/components/ds-checkbox.stories';
-import { checkboxUsage, checkboxScope } from './component-guidelines';
+import { checkboxDesign, checkboxImplementation } from './component-guidelines';
 
 <Meta of={Checkbox} name="Docs" />
 
 <Title />
 <Subtitle>Selección independiente de una o varias opciones.</Subtitle>
 
-Esta página reúne las pautas del checkbox y ejemplos que podés probar. Las historias del menú lateral conservan todas las combinaciones de tipo y estado.
+La página tiene dos partes: el **diseño**, con lo que define la guía y Figma, y la **implementación**, con lo que necesita quien lo usa en código. Entre las dos podés probar el componente.
 
-En esta página: [Probar](#probar-el-componente) · [Cuándo usarlo](#cuando-usar-un-checkbox) · [Estados](#estados) · [Accesibilidad](#anatomia-y-accesibilidad-de-la-implementacion) · [Alcance](#alcance-del-componente-disponible).
+En esta página: [Qué es](#que-es) · [Estados](#estados) · [Medidas y tokens](#medidas-y-tokens) · [Probar](#probar-el-componente) · [Uso rápido](#uso-rapido) · [API](#api) · [Accesibilidad](#accesibilidad) · [Qué no cubre](#que-no-cubre).
+
+# Diseño
+
+<Markdown>{checkboxDesign}</Markdown>
 
 ## Probar el componente
 
@@ -19,20 +23,14 @@ En esta página: [Probar](#probar-el-componente) · [Cuándo usarlo](#cuando-usa
 
 <Controls of={Checkbox.Playground} />
 
-<Markdown>{checkboxUsage}</Markdown>
-
-## Ejemplos
-
-### Selección parcial
+### Ejemplos
 
 <Canvas of={Checkbox.Indeterminado} />
 
-### Sin texto visible
-
 <Canvas of={Checkbox.SinTexto} />
-
-### Deshabilitado
 
 <Canvas of={Checkbox.Deshabilitado} />
 
-<Markdown>{checkboxScope}</Markdown>
+# Implementación
+
+<Markdown>{checkboxImplementation}</Markdown>

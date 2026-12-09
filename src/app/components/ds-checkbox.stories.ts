@@ -22,7 +22,7 @@ const meta: Meta<DsCheckboxComponent> = {
     },
   },
   args: {
-    label: 'Label', ariaLabel: null, checked: false, indeterminate: false, disabled: false, name: null, state: 'default',
+    label: 'Label', ariaLabel: null, checked: false, indeterminate: false, disabled: false, state: 'default',
     checkedChange: fn(),
   },
   argTypes: {
@@ -31,7 +31,6 @@ const meta: Meta<DsCheckboxComponent> = {
     checked: { name: 'Seleccionado', control: 'boolean' },
     indeterminate: { name: 'Indeterminado', description: 'Selección parcial, por ejemplo "seleccionar todo" con algunos ítems marcados.', control: 'boolean' },
     disabled: { name: 'Deshabilitado', description: 'Bloquea la interacción real.', control: 'boolean' },
-    name: { description: 'Nombre del campo en un formulario nativo.', control: 'text' },
     state: { name: 'Estado visual', description: 'Para revisar Hover o Disabled en Storybook; en la aplicación el hover lo produce el mouse.', control: 'select', options: ['default', 'hover', 'disabled'] },
     checkedChange: { name: 'Al cambiar la selección', description: 'Emite el nuevo valor (true o false) cuando la persona activa la casilla.', control: false },
   },

@@ -28,6 +28,8 @@ Figma: QiyZVheWsrCupfVa8woxdI, página 08. Checkbox; conjunto 58666:643 con 9 va
 
 [P2 a confirmar] **Guía de pautas (slide 39).** La documentación se basa en la slide "Guía de Componentes / Formularios / CheckBox" (Figma Slides mpqPlftcnjWmxCS5QMlt4P, nodo 4277:3896): descripción, cinco estados y tres reglas de uso. Dos diferencias con el componente: (a) la slide dibuja el estado **Error** (borde rojo), que no existe en el set de Figma (página 08) ni en el componente; queda documentado como pendiente. (b) Las ilustraciones de la slide usan violeta para Seleccionado e Indeterminado, y el set de Figma usa azul #3061AF; se mantuvo el azul del set y los tokens. Anatomía y accesibilidad no están en la slide: se mantienen en la página como descripción de la implementación.
 
+[P3 decidido] **Propiedades agregadas.** `label` y `ariaLabel` no están en el set de Figma; se documentan con la columna Origen en la página Docs. Se eliminó `name` (solo servía para formularios HTML nativos) hasta que desarrollo confirme si Conta NG lo necesita.
+
 ## Verificación funcional
 
 - `npm run build-library` y `npm run build-storybook` exitosos; solo advertencias de tamaño de bundles.

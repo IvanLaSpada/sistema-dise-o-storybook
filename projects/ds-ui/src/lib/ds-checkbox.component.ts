@@ -31,7 +31,6 @@ const STATE_BY_NAME: Record<CheckboxState, string> = {
         class="ds-checkbox__control"
         type="checkbox"
         [id]="inputId"
-        [attr.name]="name"
         [checked]="checked"
         [indeterminate]="indeterminate"
         [disabled]="isDisabled"
@@ -59,8 +58,6 @@ export class DsCheckboxComponent {
   @Input() indeterminate = false;
   /** Deshabilita la interacción real. */
   @Input() disabled = false;
-  /** Nombre del campo cuando se usa dentro de un formulario nativo. */
-  @Input() name: string | null = null;
   /** Presentación visual para revisar estados en Storybook. En la aplicación el hover lo produce el mouse. */
   @Input() state: CheckboxState = 'default';
   /** Emite el nuevo valor de `checked` cuando la persona activa la casilla. */
