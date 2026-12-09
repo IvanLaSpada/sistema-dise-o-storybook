@@ -131,45 +131,94 @@ El formulario que use este componente debe decidir cuándo validar, qué mensaje
 **Fuente:** Pautas Diseño Aplicaciones SIAF, PDF aportado el 28 de octubre de 2026, páginas 24 a 32. Síntesis de pautas con aclaraciones técnicas sobre el alcance implementado.
 `;
 
-export const checkboxUsage = `
+export const checkboxDesign = `
+## Qué es
+
+Permite al usuario seleccionar una o múltiples opciones de forma independiente. Cada casilla funciona por sí sola: marcar una no afecta a las demás. Se usa dentro de formularios que requieren confirmación explícita o selección de varias opciones simultáneas.
+
 ## Cuándo usar un checkbox
 
-Usá una casilla para que la persona elija una o varias opciones de un conjunto, o para activar y desactivar una opción individual. Si solo se puede elegir una opción entre varias, corresponde otro control. Si el cambio se aplica al instante, como un interruptor, conviene un Toggle.
+- Cuando el usuario puede elegir más de una opción del mismo grupo.
+- Para confirmaciones del tipo "Acepto los términos y condiciones".
+- Cuando las opciones no son mutuamente excluyentes.
 
-## Anatomía
+## Estados
 
-1. **Casilla:** cuadrado de 18 px dentro de un área de interacción de 48 px.
-2. **Ícono:** tilde para Seleccionado y guion para Indeterminado.
-3. **Capa de estado:** círculo que aparece al pasar el mouse sobre una casilla seleccionada o indeterminada.
-4. **Texto:** etiqueta visible asociada al control. Es opcional; sin texto hay que indicar un nombre accesible.
+| Estado | Qué comunica | En el componente |
+| --- | --- | --- |
+| Seleccionado | La opción está elegida. | Disponible |
+| Sin seleccionar | La opción no está elegida. | Disponible |
+| Indeterminado | Selección parcial dentro de un grupo de opciones relacionadas. | Disponible |
+| Deshabilitado | Visible pero sin interacción. | Disponible |
+| Error | Borde rojo para señalar un dato por corregir. | Pendiente: la guía lo muestra, pero todavía no existe en el set de Figma ni en el componente |
 
-## Tipos y estados
+Cada tipo tiene además la interacción Hover, que aparece al pasar el mouse.
 
-| Tipo | Qué comunica |
-| --- | --- |
-| Sin seleccionar | La opción no está elegida. |
-| Seleccionado | La opción está elegida. |
-| Indeterminado | Hay una selección parcial en un grupo de opciones relacionadas. |
+## Medidas y tokens
 
-| Estado | Qué debe comunicar |
-| --- | --- |
-| Enabled | Se puede activar. |
-| Hover | El mouse está sobre la casilla. |
-| Disabled | Está visible pero no admite interacción. |
+Medidas del set de Figma (página 08. Checkbox): área de interacción de 48 px, capa de estado circular de 40 px, casilla de 18 px con borde de 2 px y radio de 2 px, e ícono de 24 px centrado.
+
+Valores de ejemplo del tema cliente-rico. En erecauda cambian los azules por los verdes del tema.
+
+| Parte | Tipo y estado | Token | Valor |
+| --- | --- | --- | --- |
+| Borde | Sin seleccionar, Enabled | \`color/checkbox/border/default\` | #393939 |
+| Borde | Sin seleccionar, Hover | \`color/checkbox/border/hover\` | #3F75CE |
+| Borde | Sin seleccionar, Disabled | \`color/checkbox/border/disabled\` | #ACACAC |
+| Relleno | Seleccionado o indeterminado, Enabled | \`color/checkbox/background/checked\` | #3061AF |
+| Relleno | Seleccionado o indeterminado, Hover | \`color/checkbox/icon/hover\` | #3F75CE |
+| Relleno | Seleccionado o indeterminado, Disabled | \`color/checkbox/background/disabled\` | #D5D5D5 |
+| Capa de estado | Seleccionado o indeterminado, Hover | \`color/checkbox/background/hover\` | #CFDCF6 |
+| Ícono | Seleccionado o indeterminado | \`color/checkbox/icon/default\` | #FFFFFF |
+| Texto | Con texto visible | \`color/checkbox/text/default\` | Según el tema |
+
+El borde Disabled usa el token del Checkbox; el nodo de Figma usa la variable genérica \`color/border/disabled\` (#B1B1B1). Ver checkbox-design-qa.md.
+`;
+
+export const checkboxImplementation = `
+## Uso rápido
+
+Importá el componente desde \`@dgsiaf/ui\` y enlazá \`checked\` con su evento:
+
+\`\`\`html
+<ds-checkbox label="Acepto los términos y condiciones" [(checked)]="acepta"></ds-checkbox>
+\`\`\`
+
+Los tokens de color los aporta la hoja \`tokens.css\` y el tema se elige con \`data-ds-theme\`, igual que en el resto de los componentes.
+
+## API
+
+La columna **Origen** indica si la propiedad sale del diseño o la agregó el desarrollo.
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve | Origen |
+| --- | --- | ---: | --- | --- |
+| \`checked\` | \`boolean\` | \`false\` | Indica si la opción está seleccionada. | Figma: tipo Selected |
+| \`indeterminate\` | \`boolean\` | \`false\` | Selección parcial; tiene prioridad visual sobre \`checked\`. | Figma: tipo Indeterminate |
+| \`disabled\` | \`boolean\` | \`false\` | Deshabilita la interacción real. | Figma: estado Disabled |
+| \`state\` | \`default \\| hover \\| disabled\` | \`default\` | Permite revisar estados en Storybook. En la aplicación el hover lo produce el mouse. | Figma: State Enabled, Hover y Disabled |
+| \`label\` | \`string\` | \`''\` | Texto visible asociado a la casilla. Es opcional. | Agregado. Figma no dibuja texto, pero define el token \`color/checkbox/text/default\` |
+| \`ariaLabel\` | \`string \\| null\` | \`null\` | Nombre accesible cuando no hay texto visible. | Agregado, por accesibilidad |
+| \`checkedChange\` | evento \`boolean\` | | Emite el nuevo valor cuando la persona activa la casilla. | Agregado, necesario para usarlo |
+
+Al activar una casilla indeterminada, el componente pasa a seleccionada y emite \`true\`.
 
 ## Accesibilidad
 
 - Usa un input nativo de tipo checkbox: responde a Tab y a la barra espaciadora y anuncia su estado.
-- El texto visible queda asociado a la casilla; si no hay texto, completá el nombre accesible.
-- La selección parcial se expone como estado mixto al lector de pantalla.
-- El foco por teclado muestra un anillo visible.
-- No dependas solo del color: el tilde y el guion diferencian los tipos.
-`;
+- El texto visible queda asociado a la casilla. Si no hay texto, completá \`ariaLabel\` para que un lector de pantalla sepa qué se marca.
+- La selección parcial se expone como estado mixto.
+- El foco por teclado muestra un anillo visible. Figma no define este estado; se reutiliza el anillo del botón.
+- El tilde y el guion diferencian los tipos: no se depende solo del color.
 
-export const checkboxScope = `
-## Alcance del componente disponible
+## Qué no cubre
 
-Podés probar los tres tipos y los tres estados del set de Figma, el texto opcional, el nombre accesible y el evento de cambio. El componente no gestiona grupos: la lógica de "seleccionar todo" y el cálculo del estado indeterminado quedan a cargo de la pantalla que lo usa.
+- **Estado Error:** la guía lo muestra, pero no existe en Figma ni en el componente.
+- **Grupos:** la lógica de "seleccionar todo" y el cálculo del estado indeterminado quedan a cargo de la pantalla que lo usa.
+- **Validación:** el formulario que lo contiene decide cuándo hay un error y cómo mostrarlo.
 
-**Diferencias y pendientes respecto de Figma:** el set de Figma dibuja solo la casilla, sin texto ni estado de foco. El texto usa el token color/checkbox/text/default y una tipografía 14/20 a confirmar con UX; el anillo de foco reutiliza el del botón. Ver checkbox-design-qa.md.
+## Fuentes y revisión
+
+- Guía: Pautas Sistema de Diseño Aplicaciones SIAF (Figma Slides), slide 39, Guía de Componentes / Formularios / CheckBox.
+- Diseño: Figma Sistema de Diseño DGSIAF, página 08. Checkbox, conjunto 58666:643.
+- Revisión contra Figma: checkbox-design-qa.md, con los hallazgos y las diferencias pendientes de confirmar.
 `;

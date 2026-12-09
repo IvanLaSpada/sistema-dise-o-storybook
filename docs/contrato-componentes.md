@@ -76,7 +76,6 @@ El componente todavía cubre campos de texto simples; no valida formatos ni reem
 | `checked` | `boolean` | `false` | Indica si la opción está seleccionada. |
 | `indeterminate` | `boolean` | `false` | Selección parcial; tiene prioridad visual sobre `checked`. |
 | `disabled` | `boolean` | `false` | Deshabilita la interacción real. |
-| `name` | `string \| null` | `null` | Nombre del campo en un formulario nativo. |
 | `state` | `default \| hover \| disabled` | `default` | Permite revisar estados en Storybook. En la aplicación, el hover lo produce el mouse; para deshabilitar se recomienda `disabled`. |
 
 El evento `checkedChange` emite el nuevo valor booleano. Al activar una casilla indeterminada, el componente pasa a seleccionada y emite `true`; recalcular el estado de un grupo es responsabilidad de la pantalla.
