@@ -4,3 +4,5 @@ export { DsInputComponent } from './lib/ds-input.component';
 export type { InputContent, InputSize, InputState, InputVariant } from './lib/ds-input.component';
 export { DsCheckboxComponent } from './lib/ds-checkbox.component';
 export type { CheckboxState } from './lib/ds-checkbox.component';
+export { DsToggleComponent } from './lib/ds-toggle.component';
+export type { ToggleVariant } from './lib/ds-toggle.component';

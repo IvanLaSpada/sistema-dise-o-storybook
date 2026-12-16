@@ -5,7 +5,7 @@
 ## Compatibilidad y tema
 
 - Angular: `^20.3.21` (20.3.21 o superior dentro de la versión mayor 20).
-- Importación: `DsButtonComponent`, `DsInputComponent` y `DsCheckboxComponent` desde `@dgsiaf/ui`.
+- Importación: `DsButtonComponent`, `DsInputComponent`, `DsCheckboxComponent` y `DsToggleComponent` desde `@dgsiaf/ui`.
 - Estilos: cargar una vez `@dgsiaf/ui/styles/tokens.css` en la aplicación.
 - Tema: los tokens se seleccionan en un contenedor con `data-ds-theme="cliente-rico"` o `data-ds-theme="erecauda"`. El tema cambia los valores semánticos; la aplicación no pasa un color a cada botón.
 
@@ -83,6 +83,23 @@ El evento `checkedChange` emite el nuevo valor booleano. Al activar una casilla 
 
 ```html
 <ds-checkbox label="Acepto los términos" [(checked)]="acepta"></ds-checkbox>
+```
+
+## Interruptor: `<ds-toggle>`
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve |
+|---|---|---:|---|
+| `variant` | `primary \| secondary` | `primary` | Jerarquía visual: `primary` para el interruptor principal, `secondary` para ajustes menos destacados o agrupados. |
+| `checked` | `boolean` | `false` | Indica si la opción está activada (Value=On en Figma). |
+| `disabled` | `boolean` | `false` | Muestra el valor actual y deshabilita la interacción real. |
+| `label` | `string` | `''` | Texto visible asociado al interruptor. Opcional. |
+| `ariaLabel` | `string \| null` | `null` | Nombre accesible cuando no hay texto visible. |
+| `name` | `string \| null` | `null` | Nombre del campo en un formulario. |
+
+El evento `checkedChange` emite el nuevo valor booleano. El componente usa un botón nativo con rol `switch`; guardar la preferencia y aplicar su efecto es responsabilidad de la pantalla. Figma no define un estado Hover para el Toggle, por eso no hay propiedad `state`.
+
+```html
+<ds-toggle label="Recibir notificaciones" [(checked)]="notificaciones"></ds-toggle>
 ```
 
 ## Ejemplo con tema

@@ -1,0 +1,74 @@
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 400;
+  font-display: swap; src: url('../assets/roboto-regular.ttf') format('truetype');
+}
+
+/* Valores del set Toggle, página 09. Toggle, en Figma DGSIAF (nodo 58667:815).
+   Medidas: pista de 43 × 24 px, círculo de 20 px con 2 px de margen (x = 2 apagado, x = 21 encendido).
+   Figma usa colores de paleta directos (no hay tokens toggle/*), por eso se usan las variables de paleta. */
+.ds-toggle {
+  --toggle-track: var(--ds-token-palette-brand-secondary-gray-500);
+  --toggle-thumb: var(--ds-token-color-text-inverse-default);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-weight: 400;
+  font-size: var(--ds-token-font-size-14);
+  line-height: var(--ds-token-font-line-height-20);
+  letter-spacing: .25px;
+  color: var(--ds-token-color-text-primary-default);
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-toggle, .ds-toggle * { box-sizing: border-box; }
+
+.ds-toggle__control {
+  position: relative; display: block; flex-shrink: 0;
+  width: 43px; height: 24px; margin: 0; padding: 0;
+  border: 0; border-radius: 12px;
+  background: var(--toggle-track);
+  cursor: inherit;
+}
+.ds-toggle__thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--toggle-thumb);
+}
+.ds-toggle[data-value='On'] .ds-toggle__thumb { left: 21px; }
+
+/* Primary: encendido = pista azul con círculo azul claro; apagado = pista azul clara con círculo azul. */
+.ds-toggle[data-style='Primary'][data-value='On'] {
+  --toggle-track: var(--ds-token-palette-brand-cliente-rico-blue-500);
+  --toggle-thumb: var(--ds-token-palette-brand-cliente-rico-blue-50);
+}
+.ds-toggle[data-style='Primary'][data-value='Off'] {
+  --toggle-track: var(--ds-token-palette-brand-cliente-rico-blue-50);
+  --toggle-thumb: var(--ds-token-palette-brand-cliente-rico-blue-500);
+}
+
+/* Secondary: encendido = pista gris oscura con círculo blanco; apagado = pista gris clara con círculo gris oscuro. */
+.ds-toggle[data-style='Secondary'][data-value='On'] {
+  --toggle-track: var(--ds-token-palette-brand-secondary-gray-500);
+  --toggle-thumb: var(--ds-token-color-text-inverse-default);
+}
+.ds-toggle[data-style='Secondary'][data-value='Off'] {
+  --toggle-track: var(--ds-token-palette-gray-100);
+  --toggle-thumb: var(--ds-token-palette-brand-secondary-gray-500);
+}
+
+/* Deshabilitado: igual para Primary y Secondary, encendido y apagado; solo cambia la posición del círculo. */
+.ds-toggle[data-state='Disabled'][data-style][data-value] {
+  --toggle-track: var(--ds-token-palette-gray-300);
+  --toggle-thumb: var(--ds-token-palette-brand-secondary-gray-200);
+  cursor: not-allowed;
+  color: var(--ds-token-color-text-disabled-default);
+}
+
+/* Foco por teclado: Figma no define este estado; se usa el mismo anillo que ds-button. */
+.ds-toggle__control:focus-visible {
+  outline: 2px solid var(--ds-token-color-button-primary-background-default);
+  outline-offset: 3px;
+}
+
+.ds-toggle__label { user-select: none; }

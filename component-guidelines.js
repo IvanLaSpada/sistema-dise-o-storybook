@@ -173,3 +173,47 @@ Podés probar los tres tipos y los tres estados del set de Figma, el texto opcio
 
 **Diferencias y pendientes respecto de Figma:** el set de Figma dibuja solo la casilla, sin texto ni estado de foco. El texto usa el token color/checkbox/text/default y una tipografía 14/20 a confirmar con UX; el anillo de foco reutiliza el del botón. Ver checkbox-design-qa.md.
 `;
+
+export const toggleUsage = `
+## Cuándo usar un toggle
+
+Usá un toggle para activar o desactivar una función, preferencia o configuración con efecto inmediato. Si el cambio solo se aplica al enviar un formulario, o si la persona puede elegir varias opciones de un conjunto, corresponde una casilla (checkbox).
+
+## Anatomía
+
+1. **Pista:** rectángulo redondeado de 43 × 24 px.
+2. **Círculo:** de 20 px, con 2 px de margen; va a la izquierda si está apagado y a la derecha si está encendido.
+3. **Texto:** etiqueta visible asociada al control. Es opcional; sin texto hay que indicar un nombre accesible.
+
+## Estilos, valores y estados
+
+| Estilo | Cuándo usarlo |
+| --- | --- |
+| Primary | Interruptor principal o más destacado. |
+| Secondary | Ajustes menos destacados o agrupados. |
+
+| Valor | Qué comunica |
+| --- | --- |
+| On | La función está activada. |
+| Off | La función está desactivada. |
+
+| Estado | Qué debe comunicar |
+| --- | --- |
+| Enabled | Se puede activar o desactivar. |
+| Disabled | Muestra el valor actual, pero la persona no puede cambiarlo. |
+
+## Accesibilidad
+
+- Usa un botón nativo con rol de interruptor (switch): responde a Tab, barra espaciadora y Enter, y anuncia si está activado.
+- El texto visible queda asociado al interruptor; si no hay texto, completá el nombre accesible.
+- El foco por teclado muestra un anillo visible.
+- La posición del círculo y el color indican el valor; no dependas solo del color para comunicarlo.
+`;
+
+export const toggleScope = `
+## Alcance del componente disponible
+
+Podés probar los dos estilos, los dos valores y los dos estados del set de Figma (8 combinaciones), el texto opcional, el nombre accesible y el evento de cambio. El componente no guarda la preferencia: la pantalla que lo usa decide qué hacer con el nuevo valor.
+
+**Diferencias y pendientes respecto de Figma:** Figma no define un estado Hover ni de foco, ni texto, ni animación del círculo. El Toggle tampoco tiene tokens propios: usa colores de paleta directos, y el Primary queda azul también en el tema erecauda. El texto usa el token de texto primario y una tipografía 14/20 a confirmar con UX; el anillo de foco reutiliza el del botón. Ver toggle-design-qa.md.
+`;
