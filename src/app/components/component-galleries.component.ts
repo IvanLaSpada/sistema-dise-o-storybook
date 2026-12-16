@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ButtonSize, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, InputContent, InputSize, InputState, InputVariant } from '@dgsiaf/ui';
+import { ButtonSize, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, DsToggleComponent, InputContent, InputSize, InputState, InputVariant, ToggleVariant } from '@dgsiaf/ui';
 
 @Component({
   selector: 'ds-button-gallery',
@@ -116,4 +116,41 @@ export class CheckboxGalleryComponent {
 
   typeLabel(type: CheckboxType): string { return ({ unselected: 'Sin seleccionar', selected: 'Seleccionado', indeterminate: 'Indeterminado' })[type]; }
   stateLabel(state: CheckboxState): string { return ({ default: 'Enabled', hover: 'Hover', disabled: 'Disabled' })[state]; }
+}
+
+@Component({
+  selector: 'ds-toggle-gallery',
+  standalone: true,
+  imports: [CommonModule, DsToggleComponent],
+  template: `
+    <div class="ds-toggle-gallery">
+      <div class="ds-toggle-gallery__item" *ngFor="let item of items">
+        <p class="ds-toggle-gallery__caption">{{ variantLabel(item.variant) }} · {{ valueLabel(item.checked) }} · {{ stateLabel(item.disabled) }}</p>
+        <ds-toggle
+          [variant]="item.variant"
+          [checked]="item.checked"
+          [disabled]="item.disabled"
+          [label]="withLabel ? 'Label' : ''"
+          [ariaLabel]="'Interruptor de ejemplo: ' + variantLabel(item.variant) + ', ' + valueLabel(item.checked) + ', ' + stateLabel(item.disabled)"
+        ></ds-toggle>
+      </div>
+    </div>
+  `,
+  styles: [`
+    .ds-toggle-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 24px 32px; max-width: 720px; padding: 16px 0; font-family: var(--font-family-base); }
+    .ds-toggle-gallery__item { min-width: 0; }
+    .ds-toggle-gallery__caption { margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #464646; }
+  `],
+})
+export class ToggleGalleryComponent {
+  @Input() withLabel = false;
+  readonly variants: ToggleVariant[] = ['primary', 'secondary'];
+
+  get items(): Array<{ variant: ToggleVariant; checked: boolean; disabled: boolean }> {
+    return [false, true].flatMap(disabled => this.variants.flatMap(variant => [true, false].map(checked => ({ variant, checked, disabled }))));
+  }
+
+  variantLabel(variant: ToggleVariant): string { return variant === 'primary' ? 'Primary' : 'Secondary'; }
+  valueLabel(checked: boolean): string { return checked ? 'On' : 'Off'; }
+  stateLabel(disabled: boolean): string { return disabled ? 'Disabled' : 'Enabled'; }
 }

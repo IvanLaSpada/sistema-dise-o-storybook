@@ -1,0 +1,42 @@
+import { Meta, Title, Subtitle, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
+import * as Toggle from './src/app/components/ds-toggle.stories';
+import { toggleUsage, toggleScope } from './component-guidelines';
+
+<Meta of={Toggle} name="Docs" />
+
+<Title />
+<Subtitle>Activar o desactivar una configuración con efecto inmediato.</Subtitle>
+
+Esta página reúne las pautas del toggle y ejemplos que podés probar. Las historias del menú lateral conservan todas las combinaciones de estilo, valor y estado.
+
+En esta página: [Probar](#probar-el-componente) · [Anatomía](#anatomia) · [Estilos, valores y estados](#estilos-valores-y-estados) · [Accesibilidad](#accesibilidad) · [Alcance](#alcance-del-componente-disponible).
+
+## Probar el componente
+
+<Canvas of={Toggle.Playground} />
+
+### Propiedades
+
+<Controls of={Toggle.Playground} />
+
+<Markdown>{toggleUsage}</Markdown>
+
+## Ejemplos
+
+### Estilo secundario
+
+<Canvas of={Toggle.Secundario} />
+
+### Apagado
+
+<Canvas of={Toggle.Apagado} />
+
+### Sin texto visible
+
+<Canvas of={Toggle.SinTexto} />
+
+### Deshabilitado
+
+<Canvas of={Toggle.Deshabilitado} />
+
+<Markdown>{toggleScope}</Markdown>
