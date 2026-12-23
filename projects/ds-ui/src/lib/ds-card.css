@@ -1,0 +1,82 @@
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 400;
+  font-display: swap; src: url('../assets/roboto-regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 700;
+  font-display: swap; src: url('../assets/roboto-bold.woff2') format('woff2');
+}
+
+/* Valores del set Card, página 10. Cards, en Figma DGSIAF (nodo 58907:323).
+   Medidas: ancho 400 px, margen interno 32 px, radio 16 px, separación 16 px entre bloques;
+   en Completo y Compacto, 32 px entre imagen y textos; imagen de 188 px de alto. */
+:host { display: block; width: var(--ds-card-width, 400px); max-width: 100%; }
+
+.ds-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-token-spacing-16);
+  width: 100%;
+  padding: var(--ds-token-spacing-32);
+  border-radius: var(--ds-token-border-radius-16);
+  background: var(--ds-token-color-card-background-default);
+  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  color: var(--ds-token-color-card-text-title);
+}
+.ds-card * { box-sizing: border-box; }
+
+.ds-card__header { display: flex; flex-direction: column; gap: var(--ds-token-spacing-32); min-width: 0; }
+.ds-card[data-content='Mínimo'] .ds-card__header { flex-direction: row; align-items: flex-start; gap: var(--ds-token-spacing-16); }
+
+.ds-card__media {
+  display: block;
+  width: 100%;
+  height: 188px;
+  object-fit: cover;
+}
+
+.ds-card__drag {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url('../assets/drag-indicator.svg') center / contain no-repeat;
+}
+
+.ds-card__text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+
+.ds-card__title {
+  margin: 0;
+  font-size: var(--ds-token-font-size-32);
+  line-height: var(--ds-token-font-line-height-40);
+  font-weight: var(--ds-token-font-weight-700);
+  color: var(--ds-token-color-card-text-title);
+  overflow-wrap: anywhere;
+}
+
+.ds-card__description {
+  margin: 0;
+  font-size: var(--ds-token-font-size-16);
+  line-height: var(--ds-token-font-line-height-24);
+  font-weight: var(--ds-token-font-weight-400);
+  color: var(--ds-token-color-text-primary-default);
+}
+
+.ds-card__action { width: 100%; }
+
+.ds-card__secondary { display: flex; flex-direction: column; color: var(--ds-token-color-card-text-body); }
+.ds-card__subtitle {
+  margin: 0;
+  font-size: var(--ds-token-font-size-16);
+  line-height: var(--ds-token-font-line-height-24);
+}
+.ds-card__secondary-description {
+  margin: 0;
+  font-size: var(--ds-token-font-size-14);
+  line-height: var(--ds-token-font-line-height-20);
+}
+
+/* La alerta la proyecta la aplicación; si no hay contenido, el espacio no ocupa lugar. */
+.ds-card__alert:empty { display: none; }

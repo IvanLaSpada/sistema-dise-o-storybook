@@ -20,6 +20,7 @@ La salida se guarda en `storybook-static/`. `npm run build` también verifica la
 ## Componentes Angular y librería
 
 - `projects/ds-ui/src/lib/ds-button.component.ts`: `<ds-button>` con propiedades `variant`, `size`, `type`, `state`, `label`, `showIcon`, `iconOnly` y `disabled`; emite el evento `clicked`.
+- `projects/ds-ui/src/lib/ds-card.component.ts`: `<ds-card>` con densidades de contenido, imagen, botón, sección secundaria, ícono de arrastrar y lugar para una alerta; emite `buttonClick`.
 - `projects/ds-ui/src/lib/ds-input.component.ts`: `<ds-input>` con variantes, estados, tamaños, textos accesibles, contador y evento `valueChange`.
 - `projects/ds-ui/src/public-api.ts`: componentes y tipos que forman la API pública de la librería.
 - `src/app/components/*stories.ts`: historias de Storybook, que importan los componentes desde la API de la librería.
@@ -30,7 +31,7 @@ La librería Angular se construye en `dist/ds-ui` con `npm run build-library`. S
 
 La propuesta de nombres, propiedades, eventos y usos está en [docs/contrato-componentes.md](docs/contrato-componentes.md). La guía de publicación para el Package Registry de GitLab está en [docs/publicar-paquete-gitlab.md](docs/publicar-paquete-gitlab.md); requiere un runner activo antes de poder ejecutarla desde CI.
 
-## Botones, Input, Checkbox y Toggle
+## Botones, Input, Checkbox, Toggle y Card
 
 Los botones ofrecen las variantes Primario, Secundario, Terciario, Link y Peligro; tamaños S/M/L/XL y estados Default, Hover y Disabled. La galería incluye las 60 combinaciones de variante, tamaño y estado.
 
@@ -39,6 +40,8 @@ Input ofrece estilos delineado/relleno, tamaños S/M/L/XL, estados Default/Enfoc
 Checkbox ofrece los tipos Sin seleccionar/Seleccionado/Indeterminado y los estados Enabled/Hover/Disabled del set de Figma (9 combinaciones en la galería), con texto opcional y evento `checkedChange`. La lógica de grupo ("seleccionar todo") queda a cargo de la pantalla.
 
 Toggle ofrece los estilos Primary/Secondary, los valores On/Off y los estados Enabled/Disabled del set de Figma (8 combinaciones en la galería), con texto opcional y evento `checkedChange`. Figma no define hover ni foco para este componente, y usa colores de paleta directos porque no existen tokens `toggle/*`.
+
+Card ofrece las densidades Completo/Compacto/Mínimo del set de Figma (página 10. Cards), con imagen, botón, sección secundaria, ícono de arrastrar y alerta opcionales, y evento `buttonClick`. La imagen y la alerta las aporta la aplicación; el ícono de arrastrar es solo visual. Para el botón a todo ancho se agregó la propiedad opcional `fullWidth` a `<ds-button>`.
 
 Las páginas Docs resumen las pautas del PDF **Pautas Diseño Aplicaciones SIAF (4)** y explican la correspondencia entre Figma y el comportamiento implementado. Los cambios de Figma todavía requieren sincronización y revisión; no se actualizan automáticamente.
 
