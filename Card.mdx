@@ -1,0 +1,40 @@
+import { Meta, Title, Subtitle, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
+import * as Card from './src/app/components/ds-card.stories';
+import { cardDesign, cardImplementation, cardScope } from './component-guidelines';
+
+<Meta of={Card} name="Docs" />
+
+<Title />
+<Subtitle>Contenido agrupado con imagen, texto y una acción.</Subtitle>
+
+La página tiene dos partes: el **diseño**, con lo que define Figma, y la **implementación**, con lo que necesita quien lo usa en código. Entre las dos podés probar el componente.
+
+En esta página: [Qué es](#que-es) · [Densidades](#densidades-de-contenido) · [Anatomía](#anatomia) · [Medidas y tokens](#medidas-y-tokens) · [Probar](#probar-el-componente) · [Uso rápido](#uso-rapido) · [API](#api) · [Accesibilidad](#accesibilidad) · [Qué no cubre](#que-no-cubre).
+
+# Diseño
+
+<Markdown>{cardDesign}</Markdown>
+
+## Probar el componente
+
+<Canvas of={Card.Playground} />
+
+### Propiedades
+
+<Controls of={Card.Playground} />
+
+### Ejemplos
+
+<Canvas of={Card.Compacto} />
+
+<Canvas of={Card.Minimo} />
+
+<Canvas of={Card.MinimoConArrastrar} />
+
+<Canvas of={Card.BotonSecundario} />
+
+# Implementación
+
+<Markdown>{cardImplementation}</Markdown>
+
+<Markdown>{cardScope}</Markdown>

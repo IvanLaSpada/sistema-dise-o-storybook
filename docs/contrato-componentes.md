@@ -5,7 +5,7 @@
 ## Compatibilidad y tema
 
 - Angular: `^20.3.21` (20.3.21 o superior dentro de la versión mayor 20).
-- Importación: `DsButtonComponent`, `DsInputComponent`, `DsCheckboxComponent` y `DsToggleComponent` desde `@dgsiaf/ui`.
+- Importación: `DsButtonComponent`, `DsInputComponent`, `DsCheckboxComponent`, `DsToggleComponent` y `DsCardComponent` desde `@dgsiaf/ui`.
 - Estilos: cargar una vez `@dgsiaf/ui/styles/tokens.css` en la aplicación.
 - Tema: los tokens se seleccionan en un contenedor con `data-ds-theme="cliente-rico"` o `data-ds-theme="erecauda"`. El tema cambia los valores semánticos; la aplicación no pasa un color a cada botón.
 
@@ -22,6 +22,7 @@ En esta primera versión, el atributo es `data-ds-theme`. El ejemplo de Mandala 
 | `label` | `string` | `Label` | Texto alternativo si no se proyecta contenido; también nombra el botón cuando es solo ícono. |
 | `showIcon` | `boolean` | `true` | Muestra el ícono decorativo de esta versión. |
 | `iconOnly` | `boolean` | `false` | Muestra solo el ícono; requiere un `label` accesible. |
+| `fullWidth` | `boolean` | `false` | Ocupa todo el ancho del contenedor. Se agregó para la Card; los botones existentes no cambian. |
 | `state` | `default \| hover \| disabled` | `default` | Permite revisar estados en Storybook. En la aplicación, el hover se produce al pasar el mouse; para deshabilitar se recomienda `disabled`. |
 
 El evento `clicked` emite el `MouseEvent` cuando se activa el botón. El contenido entre las etiquetas reemplaza el texto de `label`:
@@ -99,6 +100,26 @@ El evento `checkedChange` emite el nuevo valor booleano. El componente usa un bo
 
 ```html
 <ds-toggle label="Recibir notificaciones" [(checked)]="notificaciones"></ds-toggle>
+```
+
+## Tarjeta: `<ds-card>`
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve |
+|---|---|---:|---|
+| `content` | `complete \| compact \| minimal` | `complete` | Densidad de contenido de Figma: Completo, Compacto o Mínimo. |
+| `title` | `string` | `Header` | Título principal; se anuncia como encabezado. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Nivel del encabezado según la jerarquía de la página. |
+| `description` | `string` | `''` | Texto debajo del título. |
+| `showImage`, `imageSrc`, `imageAlt` | `boolean`, `string`, `string` | `true`, `''`, `''` | Imagen superior (Completo y Compacto). La aplicación aporta la imagen y su texto alternativo. |
+| `showButton`, `buttonLabel`, `buttonVariant`, `buttonDisabled` | `boolean`, `string`, variante de botón, `boolean` | `true`, `Label`, `primary`, `false` | Botón de acción, tamaño XL a todo el ancho. |
+| `showSecondarySection`, `subtitle`, `secondaryDescription` | `boolean`, `string`, `string` | `true`, `''`, `''` | Sección secundaria (solo Completo). |
+| `showDragIcon` | `boolean` | `false` | Ícono de arrastrar (solo Mínimo). Es visual: el arrastre lo implementa la pantalla. |
+
+El evento `buttonClick` emite el `MouseEvent` del botón. La alerta de la variante Completo se proyecta con el atributo `dsCardAlert`; mientras no exista un componente Alerta en la librería, la aplicación aporta la suya.
+
+```html
+<ds-card content="compact" title="Comprobantes" description="Generá y consultá tus comprobantes."
+  imageSrc="assets/comprobantes.png" imageAlt="" buttonLabel="Ingresar" (buttonClick)="ingresar()"></ds-card>
 ```
 
 ## Ejemplo con tema

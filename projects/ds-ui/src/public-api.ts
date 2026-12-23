@@ -6,3 +6,5 @@ export { DsCheckboxComponent } from './lib/ds-checkbox.component';
 export type { CheckboxState } from './lib/ds-checkbox.component';
 export { DsToggleComponent } from './lib/ds-toggle.component';
 export type { ToggleVariant } from './lib/ds-toggle.component';
+export { DsCardComponent } from './lib/ds-card.component';
+export type { CardContent, CardHeadingLevel } from './lib/ds-card.component';

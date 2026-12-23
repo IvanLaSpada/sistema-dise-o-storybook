@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'link' | 'danger';
@@ -36,6 +36,7 @@ const STATE_BY_NAME: Record<ButtonState, string> = {
       [attr.data-state]="stateName"
       [disabled]="disabled || state === 'disabled'"
       [class.ds-button--icon-only]="iconOnly"
+      [class.ds-button--full-width]="fullWidth"
       [attr.aria-label]="iconOnly ? label : null"
       [attr.title]="iconOnly ? label : null"
       (click)="clicked.emit($event)"
@@ -64,6 +65,8 @@ export class DsButtonComponent {
   @Input() iconOnly = false;
   /** Deshabilita el botón nativo y evita que emita clics. */
   @Input() disabled = false;
+  /** Ocupa todo el ancho del contenedor (por ejemplo, dentro de una Card). Por defecto conserva su ancho propio. */
+  @Input() @HostBinding('class.ds-button-host--full-width') fullWidth = false;
 
   /** Se emite cuando la persona activa el botón. */
   @Output() readonly clicked = new EventEmitter<MouseEvent>();

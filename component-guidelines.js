@@ -266,3 +266,122 @@ Podés probar los dos estilos, los dos valores y los dos estados del set de Figm
 
 **Diferencias y pendientes respecto de Figma:** Figma no define un estado Hover ni de foco, ni texto, ni animación del círculo. El Toggle tampoco tiene tokens propios: usa colores de paleta directos, y el Primary queda azul también en el tema erecauda. El texto usa el token de texto primario y una tipografía 14/20 a confirmar con UX; el anillo de foco reutiliza el del botón. Ver toggle-design-qa.md.
 `;
+
+export const cardDesign = `
+## Qué es
+
+Tarjeta versátil para mostrar contenido con imagen, texto y una acción. Agrupa información relacionada en un bloque que se puede leer de un vistazo y ubicar en listados o grillas.
+
+## Densidades de contenido
+
+| Contenido | Qué muestra | Cuándo usarla |
+| --- | --- | --- |
+| Completo | Imagen, título, descripción, botón, sección secundaria (subtítulo y texto) y alerta | Contenido destacado o detallado. |
+| Compacto | Imagen, título, descripción y botón | Listados y grillas de contenido. |
+| Mínimo | Título, descripción y botón; opcionalmente, ícono de arrastrar a la izquierda | Espacios reducidos o contenido auxiliar. |
+
+Cada bloque se puede ocultar: imagen, botón, sección secundaria, alerta e ícono de arrastrar. El botón admite cualquier estilo del set de Botones.
+
+## Anatomía
+
+1. **Imagen:** 188 px de alto, ocupa todo el ancho. No aparece en Mínimo.
+2. **Título principal:** Roboto Bold 32/40.
+3. **Descripción:** Roboto Regular 16/24.
+4. **Botón:** tamaño XL, ocupa todo el ancho, sin ícono.
+5. **Sección secundaria** (solo Completo): subtítulo 16/24 y texto 14/20, en color de cuerpo.
+6. **Alerta** (solo Completo): mensaje informativo dentro del flujo de la tarjeta.
+7. **Ícono arrastrar** (solo Mínimo): 24 px, a la izquierda de los textos.
+
+## Medidas y tokens
+
+Medidas del set de Figma (página 10. Cards, nodo 58907:323): ancho 400 px, margen interno 32 px, radio 16 px, 16 px entre bloques y 32 px entre imagen y textos. En Mínimo, 16 px entre el ícono y los textos.
+
+| Parte | Token | Valor |
+| --- | --- | --- |
+| Fondo | \`color/card/background/default\` | #FFFFFF |
+| Título | \`color/card/text/title\` | #000000 |
+| Descripción | \`color/text/primary/default\` | #000000 |
+| Sección secundaria | \`color/card/text/body\` | #464646 |
+| Margen interno y separación | \`spacing/32\` y \`spacing/16\` | 32 y 16 px |
+| Radio | \`border/radius/16\` | 16 px |
+
+En Figma el fondo usa la variable \`color/text/inverse/default\`; el componente usa \`color/card/background/default\`, que tiene el mismo valor. La tarjeta no tiene borde, igual que en Figma, aunque existe el token \`color/card/border/default\`. Ver card-design-qa.md.
+`;
+
+export const cardImplementation = `
+## Uso rápido
+
+Importá \`DsCardComponent\` desde \`@dgsiaf/ui\`. La aplicación aporta los textos, la imagen y la acción:
+
+\`\`\`html
+<ds-card
+  content="compact"
+  title="Comprobantes"
+  description="Generá y consultá tus comprobantes."
+  imageSrc="assets/comprobantes.png"
+  imageAlt=""
+  buttonLabel="Ingresar"
+  (buttonClick)="ingresar()"
+></ds-card>
+\`\`\`
+
+En la variante Completo, la alerta se proyecta con el atributo \`dsCardAlert\`:
+
+\`\`\`html
+<ds-card content="complete" title="..." description="..." buttonLabel="...">
+  <mi-alerta dsCardAlert>Tenés comprobantes pendientes.</mi-alerta>
+</ds-card>
+\`\`\`
+
+## API
+
+La columna **Origen** indica si la propiedad sale del diseño o la agregó el desarrollo.
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve | Origen |
+| --- | --- | ---: | --- | --- |
+| \`content\` | \`complete \\| compact \\| minimal\` | \`complete\` | Densidad de contenido (Completo, Compacto, Mínimo). | Figma: Contenido |
+| \`title\` | \`string\` | \`Header\` | Título principal. | Figma: Título Principal |
+| \`description\` | \`string\` | vacío | Texto debajo del título. | Figma: Descripción |
+| \`showImage\` | \`boolean\` | \`true\` | Muestra la imagen (Completo y Compacto). | Figma: Imagen |
+| \`imageSrc\` / \`imageAlt\` | \`string\` | vacío | Dirección y texto alternativo de la imagen. Sin dirección, no se muestra. | Desarrollo |
+| \`showButton\` | \`boolean\` | \`true\` | Muestra el botón. | Figma: Button |
+| \`buttonLabel\` | \`string\` | \`Label\` | Texto del botón. | Figma: Etiqueta del botón |
+| \`buttonVariant\` | \`primary \\| secondary \\| tertiary \\| link \\| danger\` | \`primary\` | Estilo del botón. | Figma: Estilo de Botón |
+| \`buttonDisabled\` | \`boolean\` | \`false\` | Deshabilita el botón. | Desarrollo |
+| \`showSecondarySection\` | \`boolean\` | \`true\` | Muestra la sección secundaria (solo Completo). | Figma: Sección Secundaria |
+| \`subtitle\` / \`secondaryDescription\` | \`string\` | vacío | Textos de la sección secundaria. | Figma: Subtítulo, Descripción Secundaria |
+| \`showDragIcon\` | \`boolean\` | \`false\` | Muestra el ícono arrastrar (solo Mínimo). | Figma: Icon Drag Drop |
+| \`headingLevel\` | \`2 a 6\` | \`3\` | Nivel de encabezado del título para lectores de pantalla. | Desarrollo |
+
+| Evento | Emite | Cuándo |
+| --- | --- | --- |
+| \`buttonClick\` | \`MouseEvent\` | Cuando la persona activa el botón. |
+
+| Contenido proyectado | Dónde aparece |
+| --- | --- |
+| \`[dsCardAlert]\` | Lugar de la alerta, solo en Completo. Si no se proyecta nada, no ocupa espacio. |
+
+## Qué resuelve la aplicación
+
+- **Imagen:** la dirección y el texto alternativo. Si la imagen es decorativa, \`imageAlt\` vacío.
+- **Alerta:** la librería todavía no tiene un componente Alerta. La alerta de los ejemplos es una muestra solo para Storybook.
+- **Arrastrar:** el ícono es visual. Arrastrar, soltar y reordenar las tarjetas lo resuelve la pantalla.
+- **Acción:** qué pasa al activar el botón.
+
+## Accesibilidad
+
+- La tarjeta es un \`<article>\` cuyo nombre accesible es el título, y el título se anuncia como encabezado. Ajustá \`headingLevel\` para respetar la jerarquía de la página.
+- El botón es un \`ds-button\` nativo: responde a Tab, Enter y barra espaciadora, con anillo de foco visible.
+- El ícono de arrastrar está oculto para lectores de pantalla porque no tiene comportamiento propio. Si la pantalla implementa el reordenamiento, debe ofrecer también una forma de reordenar con teclado.
+- Contraste: título y descripción en negro sobre blanco (21:1); sección secundaria #464646 sobre blanco (9,4:1).
+`;
+
+export const cardScope = `
+## Qué no cubre
+
+- **Tarjeta clickeable completa:** Figma no la define; la acción es el botón.
+- **Alerta como componente:** queda a cargo de la aplicación hasta que se implemente la página 18 (Mensajes y Alertas).
+- **Arrastrar y soltar:** solo el ícono.
+- **Estados Hover, foco o seleccionado de la tarjeta:** Figma no los define.
+- **Ancho:** 400 px como en Figma; se puede cambiar con la variable CSS \`--ds-card-width\`.
+`;

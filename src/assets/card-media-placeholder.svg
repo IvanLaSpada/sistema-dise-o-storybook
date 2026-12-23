@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="188" viewBox="0 0 336 188" role="img" aria-label="Imagen de ejemplo">
+  <rect width="336" height="188" fill="#ECE6F0"/>
+  <g fill="#CAC4D0">
+    <path d="M168 30c4 0 7 2 9 5l14 24c4 7-1 15-9 15h-28c-8 0-13-8-9-15l14-24c2-3 5-5 9-5z"/>
+    <circle cx="150" cy="118" r="20"/>
+    <rect x="176" y="98" width="40" height="40" rx="8" transform="rotate(4 196 118)"/>
+  </g>
+</svg>

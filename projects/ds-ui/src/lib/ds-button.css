@@ -26,6 +26,8 @@
 .ds-button:disabled { opacity: .3; cursor: not-allowed; }
 .ds-button__icon { display: block; flex: 0 0 var(--button-icon); width: var(--button-icon); height: var(--button-icon); background: currentColor; mask: url('../assets/stars.svg') center / contain no-repeat; }
 .ds-button__label { min-width: 0; overflow-wrap: anywhere; padding: 4px 0; }
+:host(.ds-button-host--full-width) { display: block; width: 100%; }
+.ds-button--full-width { width: 100%; }
 .ds-button--icon-only { min-width: var(--button-height); width: var(--button-height); height: var(--button-height); padding: 0; flex-shrink: 0; }
 .ds-button-demo { display: grid; justify-items: start; gap: 24px; }
 .ds-button-demo__status { margin: 0; color: #464646; font: 14px/20px var(--font-family-base); }

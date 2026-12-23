@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ButtonSize, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, DsToggleComponent, InputContent, InputSize, InputState, InputVariant, ToggleVariant } from '@dgsiaf/ui';
+import { ButtonSize, CardContent, DsCardComponent, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, DsToggleComponent, InputContent, InputSize, InputState, InputVariant, ToggleVariant } from '@dgsiaf/ui';
 
 @Component({
   selector: 'ds-button-gallery',
@@ -153,4 +153,63 @@ export class ToggleGalleryComponent {
   variantLabel(variant: ToggleVariant): string { return variant === 'primary' ? 'Primary' : 'Secondary'; }
   valueLabel(checked: boolean): string { return checked ? 'On' : 'Off'; }
   stateLabel(disabled: boolean): string { return disabled ? 'Disabled' : 'Enabled'; }
+}
+
+/**
+ * Alerta de muestra para Storybook. Reproduce la alerta Info de Figma (página 18) solo como
+ * demostración: la librería todavía no tiene un componente Alerta y la aplicación aporta la suya.
+ */
+@Component({
+  selector: 'ds-card-sample-alert',
+  standalone: true,
+  template: `
+    <div class="ds-card-sample-alert" role="status">
+      <span class="ds-card-sample-alert__icon" aria-hidden="true" style="mask: url(info.svg) center / contain no-repeat; -webkit-mask: url(info.svg) center / contain no-repeat"></span>
+      <span>{{ text }}</span>
+    </div>
+  `,
+  styles: [`
+    .ds-card-sample-alert { box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--ds-token-color-feedback-info-border-default); border-radius: 6px; background: var(--ds-token-color-feedback-info-surface-default); color: var(--ds-token-color-feedback-info-text-default); font: 14px/20px var(--font-family-base); }
+    .ds-card-sample-alert__icon { flex: 0 0 16px; width: 16px; height: 16px; background: var(--ds-token-color-feedback-info-icon-default); }
+  `],
+})
+export class CardSampleAlertComponent {
+  @Input() text = '';
+}
+
+@Component({
+  selector: 'ds-card-gallery',
+  standalone: true,
+  imports: [CommonModule, DsCardComponent, CardSampleAlertComponent],
+  template: `
+    <div class="ds-card-gallery">
+      <div class="ds-card-gallery__item" *ngFor="let item of items">
+        <p class="ds-card-gallery__caption">{{ item.caption }}</p>
+        <ds-card
+          [content]="item.content"
+          title="Header"
+          description="Qorem ipsum dolor sit amet, consectetur adipiscing elit."
+          imageSrc="card-media-placeholder.svg"
+          buttonLabel="Label"
+          subtitle="Subtítulo"
+          secondaryDescription="Morem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis."
+          [showDragIcon]="item.drag"
+        >
+          <ds-card-sample-alert dsCardAlert text="A simple content alert—check it out!"></ds-card-sample-alert>
+        </ds-card>
+      </div>
+    </div>
+  `,
+  styles: [`
+    .ds-card-gallery { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; font-family: var(--font-family-base); }
+    .ds-card-gallery__caption { margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #2b2b2b; }
+  `],
+})
+export class CardGalleryComponent {
+  readonly items: Array<{ content: CardContent; drag: boolean; caption: string }> = [
+    { content: 'complete', drag: false, caption: 'Contenido = Completo' },
+    { content: 'compact', drag: false, caption: 'Contenido = Compacto' },
+    { content: 'minimal', drag: false, caption: 'Contenido = Mínimo' },
+    { content: 'minimal', drag: true, caption: 'Mínimo · Icon Drag Drop' },
+  ];
 }
