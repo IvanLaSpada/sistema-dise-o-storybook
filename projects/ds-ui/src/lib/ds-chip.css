@@ -1,0 +1,118 @@
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 400;
+  font-display: swap; src: url('../assets/roboto-regular.ttf') format('truetype');
+}
+
+/* Valores del set Chip, página 11. Chips, en Figma DGSIAF (nodo 59198:289).
+   sm: alto 26 px, margen lateral 10 px, separación 6 px, íconos 14 px, radio 13 px.
+   md: alto 32 px, margen lateral 12 px, separación 8 px, íconos 18 px, radio 16 px.
+   Los valores escritos en px no tienen token en Figma. El borde de 1 px va por dentro:
+   por eso se descuenta del margen lateral. */
+:host { display: inline-flex; max-width: 100%; vertical-align: middle; }
+
+.ds-chip {
+  --chip-background: var(--ds-token-color-chip-background-default);
+  --chip-border: var(--ds-token-color-chip-border-default);
+  --chip-text: var(--ds-token-color-chip-text-default);
+  --chip-icon: var(--ds-token-color-chip-text-default);
+  --chip-icon-size: 14px;
+  --chip-hit-area: -5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 calc(10px - 1px);
+  border: 1px solid var(--chip-border);
+  /* Figma: 13 px, la mitad del alto. El token "full" da la misma forma. */
+  border-radius: var(--ds-token-border-radius-full);
+  background: var(--chip-background);
+  color: var(--chip-text);
+  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-size: var(--ds-token-font-size-14);
+  line-height: var(--ds-token-font-line-height-20);
+  font-weight: var(--ds-token-font-weight-400);
+  letter-spacing: 0;
+}
+.ds-chip, .ds-chip * { box-sizing: border-box; }
+
+.ds-chip[data-size='md'] {
+  --chip-icon-size: 18px;
+  --chip-hit-area: -3px;
+  gap: var(--ds-token-spacing-8);
+  height: 32px;
+  padding: 0 calc(12px - 1px);
+  border-radius: var(--ds-token-border-radius-16);
+}
+
+.ds-chip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ds-chip__icon, .ds-chip__remove {
+  display: block; flex: 0 0 var(--chip-icon-size);
+  width: var(--chip-icon-size); height: var(--chip-icon-size);
+  color: var(--chip-icon);
+}
+.ds-chip__glyph { display: block; width: 100%; height: 100%; background: currentColor; }
+.ds-chip__glyph--leading {
+  -webkit-mask: url('../assets/account-circle.svg') center / contain no-repeat;
+  mask: url('../assets/account-circle.svg') center / contain no-repeat;
+}
+.ds-chip__glyph--close {
+  -webkit-mask: url('../assets/clear.svg') center / contain no-repeat;
+  mask: url('../assets/clear.svg') center / contain no-repeat;
+}
+
+.ds-chip__remove {
+  position: relative; margin: 0; padding: 0; border: 0;
+  background: none; font: inherit; cursor: pointer;
+  border-radius: var(--ds-token-border-radius-full);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Agranda el área de clic a 24 px sin cambiar el tamaño visible del ícono. */
+.ds-chip__remove::after { content: ''; position: absolute; inset: var(--chip-hit-area); }
+/* Foco por teclado: Figma no define este estado; se usa el mismo anillo que ds-button. */
+.ds-chip__remove:focus-visible { outline: 2px solid var(--ds-token-color-button-primary-background-default); outline-offset: 1px; }
+
+/* Filtro: hover (mouse real o estado de inspección) y deshabilitado. */
+.ds-chip[data-type='default'][data-state='hover'],
+.ds-chip[data-type='default'][data-state='enabled']:hover { --chip-background: var(--ds-token-color-chip-background-hover); }
+.ds-chip[data-state='disabled'] {
+  --chip-background: var(--ds-token-color-chip-background-disabled);
+  --chip-border: var(--ds-token-color-chip-border-disabled);
+  --chip-text: var(--ds-token-color-chip-text-disabled);
+  --chip-icon: var(--ds-token-color-icon-subtle);
+  opacity: .5;
+}
+.ds-chip[data-state='disabled'] .ds-chip__remove { cursor: not-allowed; }
+
+/* Estados. */
+.ds-chip[data-type='success'] {
+  --chip-background: var(--ds-token-color-feedback-success-surface-default);
+  --chip-border: var(--ds-token-color-feedback-success-border-default);
+  --chip-text: var(--ds-token-color-feedback-success-text-default);
+  --chip-icon: var(--ds-token-color-feedback-success-icon-default);
+}
+.ds-chip[data-type='warning'] {
+  --chip-background: var(--ds-token-color-feedback-warning-surface-default);
+  --chip-border: var(--ds-token-color-feedback-warning-border-default);
+  --chip-text: var(--ds-token-color-feedback-warning-text-default);
+  --chip-icon: var(--ds-token-color-feedback-warning-icon-default);
+}
+.ds-chip[data-type='info'] {
+  --chip-background: var(--ds-token-color-feedback-info-surface-default);
+  --chip-border: var(--ds-token-color-feedback-info-border-default);
+  --chip-text: var(--ds-token-color-feedback-info-text-default);
+  --chip-icon: var(--ds-token-color-feedback-info-icon-default);
+}
+.ds-chip[data-type='error'] {
+  --chip-background: var(--ds-token-color-feedback-error-surface-default);
+  --chip-border: var(--ds-token-color-feedback-error-border-default);
+  --chip-text: var(--ds-token-color-feedback-error-text-default);
+  --chip-icon: var(--ds-token-color-feedback-error-icon-default);
+}
+.ds-chip[data-type='neutral'] {
+  --chip-background: var(--ds-token-color-surface-subtle);
+  --chip-border: var(--ds-token-color-border-default);
+  --chip-text: var(--ds-token-color-text-secondary-default);
+  --chip-icon: var(--ds-token-color-icon-default);
+}

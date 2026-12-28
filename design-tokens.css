@@ -301,7 +301,7 @@
   --ds-token-color-chip-border-default: var(--ds-token-palette-brand-erecauda-green-300);
   --ds-token-color-chip-border-disabled: var(--ds-token-color-border-disabled);
   --ds-token-color-chip-text-default: var(--ds-token-palette-brand-erecauda-green-700);
-  --ds-token-color-chip-text-disabled: FFFFFF;
+  --ds-token-color-chip-text-disabled: #FFFFFF;
   --ds-token-color-list-background-default: var(--ds-token-color-surface-default);
   --ds-token-color-list-item-background-default: var(--ds-token-color-surface-default);
   --ds-token-color-list-item-background-active: var(--ds-token-palette-brand-erecauda-green-50);

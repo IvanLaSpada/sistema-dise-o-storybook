@@ -5,7 +5,7 @@
 ## Compatibilidad y tema
 
 - Angular: `^20.3.21` (20.3.21 o superior dentro de la versión mayor 20).
-- Importación: `DsButtonComponent`, `DsInputComponent`, `DsCheckboxComponent`, `DsToggleComponent` y `DsCardComponent` desde `@dgsiaf/ui`.
+- Importación: `DsButtonComponent`, `DsInputComponent`, `DsCheckboxComponent`, `DsToggleComponent`, `DsCardComponent` y `DsChipComponent` desde `@dgsiaf/ui`.
 - Estilos: cargar una vez `@dgsiaf/ui/styles/tokens.css` en la aplicación.
 - Tema: los tokens se seleccionan en un contenedor con `data-ds-theme="cliente-rico"` o `data-ds-theme="erecauda"`. El tema cambia los valores semánticos; la aplicación no pasa un color a cada botón.
 
@@ -120,6 +120,26 @@ El evento `buttonClick` emite el `MouseEvent` del botón. La alerta de la varian
 ```html
 <ds-card content="compact" title="Comprobantes" description="Generá y consultá tus comprobantes."
   imageSrc="assets/comprobantes.png" imageAlt="" buttonLabel="Ingresar" (buttonClick)="ingresar()"></ds-card>
+```
+
+## Chip: `<ds-chip>`
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve |
+|---|---|---:|---|
+| `label` | `string` | `Label` | Texto del chip. |
+| `type` | `default \| success \| warning \| info \| error \| neutral` | `default` | `default` es el chip de filtro; los demás son chips de estado, solo informativos. |
+| `size` | `sm \| md` | `sm` | Tamaño visual: 26 o 32 px de alto. |
+| `disabled` | `boolean` | `false` | Deshabilita el chip de filtro y su cruz. No tiene efecto en los chips de estado. |
+| `state` | `default \| hover \| disabled` | `default` | Permite revisar estados en Storybook. Para deshabilitar se recomienda `disabled`. |
+| `showLeadingIcon` | `boolean` | `false` | Muestra un ícono decorativo inicial, reemplazable con el atributo `dsChipLeadingIcon`. |
+| `showTrailingIcon` | `boolean \| null` | `null` | Muestra la cruz. Sin indicar, aparece en los chips de filtro y no en los de estado. |
+| `removeLabel` | `string` | `''` | Nombre accesible de la cruz. Vacío: "Quitar" y el texto del chip. |
+
+El evento `removed` emite el `MouseEvent` de la cruz. El chip no se oculta solo: quitar el filtro y reubicar el foco es responsabilidad de la pantalla.
+
+```html
+<ds-chip label="Ejercicio 2026" (removed)="quitarFiltro()"></ds-chip>
+<ds-chip type="success" label="Ingresado"></ds-chip>
 ```
 
 ## Ejemplo con tema

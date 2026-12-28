@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ButtonSize, CardContent, DsCardComponent, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, DsToggleComponent, InputContent, InputSize, InputState, InputVariant, ToggleVariant } from '@dgsiaf/ui';
+import { ButtonSize, CardContent, ChipSize, ChipState, ChipType, DsChipComponent, DsCardComponent, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, DsToggleComponent, InputContent, InputSize, InputState, InputVariant, ToggleVariant } from '@dgsiaf/ui';
 
 @Component({
   selector: 'ds-button-gallery',
@@ -212,4 +212,32 @@ export class CardGalleryComponent {
     { content: 'minimal', drag: false, caption: 'Contenido = Mínimo' },
     { content: 'minimal', drag: true, caption: 'Mínimo · Icon Drag Drop' },
   ];
+}
+
+@Component({
+  selector: 'ds-chip-gallery',
+  standalone: true,
+  imports: [CommonModule, DsChipComponent],
+  template: `
+    <div class="ds-chip-gallery">
+      <div class="ds-chip-gallery__item" *ngFor="let item of items">
+        <p class="ds-chip-gallery__caption">{{ typeLabel(item.type) }} · {{ stateLabel(item.state) }} · {{ item.size }}</p>
+        <ds-chip label="Label" [type]="item.type" [state]="item.state" [size]="item.size" [showTrailingIcon]="true"></ds-chip>
+      </div>
+    </div>
+  `,
+  styles: [`
+    .ds-chip-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 24px 32px; max-width: 760px; padding: 16px 0; font-family: var(--font-family-base); }
+    .ds-chip-gallery__item { min-width: 0; }
+    .ds-chip-gallery__caption { margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #464646; }
+  `],
+})
+export class ChipGalleryComponent {
+  readonly items: Array<{ type: ChipType; state: ChipState; size: ChipSize }> = [
+    ...(['default', 'hover', 'disabled'] as ChipState[]).map(state => ({ type: 'default' as ChipType, state })),
+    ...(['success', 'warning', 'info', 'error', 'neutral'] as ChipType[]).map(type => ({ type, state: 'default' as ChipState })),
+  ].flatMap(item => (['sm', 'md'] as ChipSize[]).map(size => ({ ...item, size })));
+
+  typeLabel(type: ChipType): string { return ({ default: 'Filtro', success: 'Éxito', warning: 'Advertencia', info: 'Info', error: 'Error', neutral: 'Neutral' })[type]; }
+  stateLabel(state: ChipState): string { return ({ default: 'Enabled', hover: 'Hover', disabled: 'Disabled' })[state]; }
 }
