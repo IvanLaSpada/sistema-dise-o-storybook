@@ -8,3 +8,5 @@ export { DsToggleComponent } from './lib/ds-toggle.component';
 export type { ToggleVariant } from './lib/ds-toggle.component';
 export { DsCardComponent } from './lib/ds-card.component';
 export type { CardContent, CardHeadingLevel } from './lib/ds-card.component';
+export { DsChipComponent } from './lib/ds-chip.component';
+export type { ChipSize, ChipState, ChipType } from './lib/ds-chip.component';

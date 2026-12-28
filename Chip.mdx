@@ -1,0 +1,40 @@
+import { Meta, Title, Subtitle, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
+import * as Chip from './src/app/components/ds-chip.stories';
+import { chipDesign, chipImplementation, chipScope } from './component-guidelines';
+
+<Meta of={Chip} name="Docs" />
+
+<Title />
+<Subtitle>Filtros activos que se pueden quitar y estados de un elemento.</Subtitle>
+
+La página tiene dos partes: el **diseño**, con lo que definen las pautas y Figma, y la **implementación**, con lo que necesita quien lo usa en código. Entre las dos podés probar el componente.
+
+En esta página: [Qué es](#que-es) · [Chips de filtro](#chips-de-filtro) · [Chips de estado](#chips-de-estado) · [Anatomía](#anatomia) · [Medidas y tokens](#medidas-y-tokens) · [Probar](#probar-el-componente) · [Uso rápido](#uso-rapido) · [API](#api) · [Accesibilidad](#accesibilidad) · [Qué no cubre](#que-no-cubre).
+
+# Diseño
+
+<Markdown>{chipDesign}</Markdown>
+
+## Probar el componente
+
+<Canvas of={Chip.Playground} />
+
+### Propiedades
+
+<Controls of={Chip.Playground} />
+
+### Ejemplos
+
+<Canvas of={Chip.FiltroDeshabilitado} />
+
+<Canvas of={Chip.Exito} />
+
+<Canvas of={Chip.ConIconoInicial} />
+
+<Canvas of={Chip.TodasLasVariantes} />
+
+# Implementación
+
+<Markdown>{chipImplementation}</Markdown>
+
+<Markdown>{chipScope}</Markdown>

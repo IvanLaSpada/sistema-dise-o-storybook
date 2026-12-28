@@ -385,3 +385,167 @@ export const cardScope = `
 - **Estados Hover, foco o seleccionado de la tarjeta:** Figma no los define.
 - **Ancho:** 400 px como en Figma; se puede cambiar con la variable CSS \`--ds-card-width\`.
 `;
+
+export const chipDesign = `
+## Qué es
+
+Etiqueta compacta con dos usos distintos: mostrar un **filtro** activo que la persona puede quitar, o comunicar el **estado** de un elemento.
+
+## Chips de filtro
+
+Permiten refinar o filtrar contenido. Responden a la interacción: se agregan y se quitan, y llevan una cruz para eliminar el filtro. Corresponden a \`type="default"\`.
+
+**Cuándo usarlos**
+
+- Para mostrar los filtros activos en una barra de búsqueda.
+- En listas de resultados filtrados.
+- Para la selección múltiple de categorías.
+- Cuando la persona necesita ver y quitar filtros de a uno.
+
+| Estado | Cuándo se ve |
+| --- | --- |
+| Enabled | Filtro activo. Las pautas lo llaman "Seleccionado". |
+| Hover | Al pasar el mouse. |
+| Disabled | El filtro se ve, pero no se puede quitar. |
+
+## Chips de estado
+
+Son solo informativos: no representan una acción ni esperan interacción, y por eso no llevan cruz. El color se elige por significado, no por preferencia visual.
+
+| Tipo | \`type\` | Qué comunica |
+| --- | --- | --- |
+| Éxito | \`success\` | Proceso completado correctamente. |
+| Advertencia | \`warning\` | Requiere atención, acción o seguimiento. |
+| Info | \`info\` | Proceso activo dentro del flujo normal. |
+| Error | \`error\` | Proceso terminado sin éxito. |
+| Neutral | \`neutral\` | Proceso no iniciado o en estado preliminar. |
+
+## Buenas prácticas
+
+- No mezclar chips de estado y de filtro en el mismo contexto.
+- No crear variantes de color nuevas sin evaluar antes su accesibilidad.
+- En los chips de filtro, el ícono final es siempre la cruz.
+
+## Anatomía
+
+1. **Contenedor:** fondo suave, borde de 1 px y extremos redondeados.
+2. **Ícono inicial** (opcional): decorativo. Oculto por defecto.
+3. **Texto:** Roboto Regular 14/20.
+4. **Cruz:** quita el filtro.
+
+## Medidas y tokens
+
+Medidas del set de Figma (página 11. Chips, nodo 59198:289):
+
+| Medida | sm | md | Token |
+| --- | ---: | ---: | --- |
+| Alto | 26 px | 32 px | Sin token |
+| Margen lateral | 10 px | 12 px | Sin token |
+| Separación | 6 px | 8 px | md: \`spacing/8\`; sm: sin token |
+| Íconos | 14 px | 18 px | Sin token |
+| Radio | 13 px | 16 px | sm: \`border/radius/full\` (misma forma); md: \`border/radius/16\` |
+
+Colores del chip de filtro, que cambian con la marca:
+
+| Parte | Token | cliente-rico | erecauda |
+| --- | --- | --- | --- |
+| Fondo | \`color/chip/background/default\` | #A9C1EE | #F4FFF5 |
+| Fondo, Hover | \`color/chip/background/hover\` | #85A7E4 | #CCE0CC |
+| Borde | \`color/chip/border/default\` | #628DDA | #66A266 |
+| Texto y cruz | \`color/chip/text/default\` | #132649 | #003C00 |
+| Fondo, Disabled | \`color/chip/background/disabled\` | #E6E6E6 | #E6E6E6 |
+| Borde, Disabled | \`color/chip/border/disabled\` | #B1B1B1 | #B1B1B1 |
+| Texto, Disabled | \`color/chip/text/disabled\` | #6D6D6D | #FFFFFF |
+| Cruz, Disabled | \`color/icon/subtle\` | #909090 | #909090 |
+
+En Disabled, el chip completo tiene además una opacidad del 50 %.
+
+Colores de los chips de estado, iguales en las dos marcas:
+
+| Tipo | Fondo | Borde | Texto e íconos |
+| --- | --- | --- | --- |
+| Éxito, Advertencia, Info y Error | \`color/feedback/<tipo>/surface/default\` | \`color/feedback/<tipo>/border/default\` | \`color/feedback/<tipo>/text/default\` y \`.../icon/default\` |
+| Neutral | \`color/surface/subtle\` | \`color/border/default\` | \`color/text/secondary/default\` y \`color/icon/default\` |
+
+Las pautas indican para los chips de estado borde de 2 px y radio de 8 px; el set de Figma tiene 1 px y extremos redondeados. El componente sigue a Figma. Ver chip-design-qa.md.
+`;
+
+export const chipImplementation = `
+## Uso rápido
+
+Importá \`DsChipComponent\` desde \`@dgsiaf/ui\`.
+
+Filtro que se puede quitar:
+
+\`\`\`html
+<ds-chip label="Ejercicio 2026" (removed)="quitarFiltro()"></ds-chip>
+\`\`\`
+
+Estado, por ejemplo en una fila de tabla:
+
+\`\`\`html
+<ds-chip type="success" label="Ingresado"></ds-chip>
+\`\`\`
+
+Con un ícono inicial propio, en lugar del ícono por defecto de Figma:
+
+\`\`\`html
+<ds-chip label="Ejercicio 2026" [showLeadingIcon]="true">
+  <svg dsChipLeadingIcon width="100%" height="100%" fill="currentColor" viewBox="0 0 24 24">...</svg>
+</ds-chip>
+\`\`\`
+
+## API
+
+La columna **Origen** indica si la propiedad sale del diseño o la agregó el desarrollo.
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve | Origen |
+| --- | --- | ---: | --- | --- |
+| \`label\` | \`string\` | \`Label\` | Texto del chip. | Figma: Label |
+| \`type\` | \`default \\| success \\| warning \\| info \\| error \\| neutral\` | \`default\` | Filtro o tipo de estado. | Figma: type |
+| \`size\` | \`sm \\| md\` | \`sm\` | Tamaño. | Figma: size |
+| \`disabled\` | \`boolean\` | \`false\` | Deshabilita el filtro y su cruz. No tiene efecto en los chips de estado. | Figma: state disabled |
+| \`state\` | \`default \\| hover \\| disabled\` | \`default\` | Solo demostrativo: permite revisar estados en Storybook. | Figma: state |
+| \`showLeadingIcon\` | \`boolean\` | \`false\` | Muestra el ícono inicial. | Figma: Show leading icon |
+| \`showTrailingIcon\` | \`boolean \\| null\` | \`null\` | Muestra la cruz. Sin indicar, aparece en filtro y no en los chips de estado. | Figma: Show trailing icon; valor inicial según las pautas |
+| \`removeLabel\` | \`string\` | vacío | Nombre accesible de la cruz. Vacío: "Quitar" y el texto del chip. | Agregado, por accesibilidad |
+
+| Evento | Emite | Cuándo |
+| --- | --- | --- |
+| \`removed\` | \`MouseEvent\` | Cuando la persona activa la cruz, con el mouse o el teclado. |
+
+| Contenido proyectado | Dónde aparece |
+| --- | --- |
+| \`[dsChipLeadingIcon]\` | Reemplaza el ícono inicial. Requiere \`showLeadingIcon\`. |
+
+## Qué resuelve la aplicación
+
+- **Quitar el filtro:** el chip avisa con \`removed\`, pero no se oculta solo.
+- **El foco después de quitar:** al desaparecer el chip, la pantalla tiene que llevar el foco a un lugar lógico. En un selector con chips, las pautas piden que vuelva al selector.
+- **Qué tipo corresponde a cada estado** del negocio.
+- **El contador "+N"** cuando no entran todos los chips.
+
+## Accesibilidad
+
+- La cruz es un botón nativo: responde a Tab, Enter y barra espaciadora, con anillo de foco visible. Figma no define el foco; se reutiliza el anillo del botón.
+- Se anuncia como "Quitar" seguido del texto del chip, como indican las pautas.
+- El ícono se ve de 14 o 18 px, pero su área de clic es de 24 px.
+- El significado no depende solo del color: el texto tiene que nombrar el estado.
+- El ícono inicial es decorativo y no se anuncia.
+- El texto habilitado supera 4,5:1 de contraste en las dos marcas y en todos los tipos.
+`;
+
+export const chipScope = `
+## Qué no cubre
+
+- **Chip clickeable completo o seleccionable:** la única acción es la cruz. Figma y las pautas no definen otra.
+- **Chips dentro de un selector:** el rol \`option\` y el contador "+N" que piden las pautas corresponden al futuro componente Select.
+- **Textos largos:** Figma no los define. Si el chip no entra en su contenedor, el texto se corta con puntos suspensivos.
+- **Hover, foco o deshabilitado en chips de estado:** Figma no los define.
+
+## Fuentes y revisión
+
+- Pautas Sistema de Diseño Aplicaciones SIAF (Figma Slides): diapositiva 41, Chips (filtro); 59, Chips de Estado; y 37, Multiselect con checkbox.
+- Figma Sistema de Diseño DGSIAF, página 11. Chips, conjunto 59198:289.
+- Revisión contra Figma: chip-design-qa.md.
+`;
